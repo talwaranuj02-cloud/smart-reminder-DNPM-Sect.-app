@@ -1,23 +1,8 @@
-import sqlite3
+"""Initialize the same configured database used by the application."""
 
-conn = sqlite3.connect("reminders.db")
+from database import init_db
 
-cursor = conn.cursor()
 
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS reminders (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    task TEXT,
-    reminder_date TEXT,
-    reminder_time TEXT,
-    category TEXT,
-    priority TEXT,
-    status TEXT,
-    repeat_type TEXT
-)
-""")
-
-conn.commit()
-conn.close()
-
-print("Database Created Successfully")
+if __name__ == "__main__":
+    init_db()
+    print("Database initialized successfully")
