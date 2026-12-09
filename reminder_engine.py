@@ -1,15 +1,16 @@
-import sqlite3
+from database import get_connection, init_db
 import time
 from datetime import datetime, timedelta
 from plyer import notification
 
+init_db()
 print("Reminder Engine Started...")
 
 shown_reminders = set()
 
 while True:
 
-    conn = sqlite3.connect("reminders.db")
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("""

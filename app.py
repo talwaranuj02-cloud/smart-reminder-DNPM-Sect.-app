@@ -1,9 +1,10 @@
 from flask import Flask, render_template, request, redirect, session
-import sqlite3
+from database import get_connection, init_db
 from datetime import date
 import os
 
 app = Flask(__name__)
+init_db()
 
 app.secret_key = "AnujReminderSecret123"
 
@@ -13,7 +14,7 @@ PASSWORD = "Talu@9717"
 @app.route("/")
 def home():
 
-    conn = sqlite3.connect("reminders.db")
+    conn = get_connection()
     cursor = conn.cursor()
 
     # All Reminders
@@ -89,7 +90,7 @@ def add():
 
         status = "Pending"
 
-        conn = sqlite3.connect("reminders.db")
+        conn = get_connection()
         cursor = conn.cursor()
 
         cursor.execute("""
@@ -126,7 +127,7 @@ def add():
 @app.route("/complete/<int:id>")
 def complete(id):
 
-    conn = sqlite3.connect("reminders.db")
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute(
@@ -253,7 +254,7 @@ def complete(id):
 @app.route("/delete/<int:id>")
 def delete(id):
 
-    conn = sqlite3.connect("reminders.db")
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute(
@@ -269,7 +270,7 @@ def delete(id):
 @app.route("/edit/<int:id>", methods=["GET", "POST"])
 def edit(id):
 
-    conn = sqlite3.connect("reminders.db")
+    conn = get_connection()
     cursor = conn.cursor()
 
     if request.method == "POST":
