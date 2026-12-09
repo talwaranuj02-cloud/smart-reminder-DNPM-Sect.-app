@@ -1,9 +1,14 @@
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, session
 import sqlite3
 from datetime import date
 import os
 
 app = Flask(__name__)
+
+app.secret_key = "AnujReminderSecret123"
+
+USERNAME = "anuj"
+PASSWORD = "Talu@9717"
 
 @app.route("/")
 def home():
@@ -315,6 +320,27 @@ def edit(id):
         "edit.html",
         reminder=reminder
     )
+@app.route("/login", methods=["GET", "POST"])
+def login():
+
+    if request.method == "POST":
+
+        username = request.form["username"]
+        password = request.form["password"]
+
+        if username == USERNAME and password == PASSWORD:
+
+            session["logged_in"] = True
+
+            return redirect("/")
+
+    return render_template("login.html")
+@app.route("/logout")
+def logout():
+
+    session.clear()
+
+    return redirect("/")
 if __name__ == "__main__":
 
     app.run(
