@@ -1,0 +1,98 @@
+<div class="container mt-4">
+
+<h2>Add Reminder</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+<label>Task</label>
+<input type="text"
+name="task"
+class="form-control"
+required>
+</div>
+
+<div class="mb-3">
+<label>Date</label>
+<input type="date"
+name="date"
+class="form-control"
+required>
+</div>
+
+<div class="mb-3">
+<label>Time</label>
+<input type="time"
+name="time"
+class="form-control"
+required>
+</div>
+
+<div class="mb-3">
+
+<label>Category</label>
+
+<select name="category"
+class="form-control">
+
+<option>Meeting</option>
+<option>Tour</option>
+<option>Claim</option>
+<option>APAR</option>
+<option>HR</option>
+<option>Personal</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Priority</label>
+
+<select name="priority"
+class="form-control">
+
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Repeat</label>
+
+<select name="repeat_type"
+class="form-control">
+
+<option>None</option>
+<option>Daily</option>
+<option>Weekly</option>
+<option>Monthly</option>
+<option>Yearly</option>
+
+</select>
+
+</div>
+
+<button
+type="submit"
+class="btn btn-success">
+
+Save Reminder
+
+</button>
+
+<a href="/"
+class="btn btn-secondary">
+
+Back
+
+</a>
+
+</form>
+
+</div>
